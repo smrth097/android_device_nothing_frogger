@@ -19,12 +19,6 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'hardware/qcom-caf/common/libqti-perfd-client',
-    'hardware/qcom-caf/sm8650',
-    'hardware/qcom-caf/wlan',
-    'vendor/qcom/opensource/commonsys/display',
-    'vendor/qcom/opensource/commonsys-intf/display',
-    'vendor/qcom/opensource/dataservices',
 ]
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
@@ -122,6 +116,13 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     'vendor/lib64/hw/libproviderextension.so' :blob_fixup()
         .replace_needed('android.hardware.graphics.allocator-V2-ndk.so','android.hardware.graphics.allocator-V1-ndk.so'),
+    'vendor/lib64/libwa_sat.so': blob_fixup()
+        .binary_regex_replace(b'/system\x00', b'/vendor\x00'),
+    (
+	'vendor/lib64/hw/vendor.qti.hardware.fm@1.0-impl.so',
+	'vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti',
+    ): blob_fixup()
+	.replace_needed('vendor.qti.hardware.fm@1.0.so', 'vendor.qti.hardware.fm@1.0_vendor.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
