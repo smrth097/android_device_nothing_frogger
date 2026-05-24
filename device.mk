@@ -217,16 +217,9 @@ PRODUCT_PACKAGES += \
     init.frogger.hw.rc \
     init.frogger.nfc.sh \
     init.frogger.rc \
-    init.class_main.sh \
-    init.qcom.early_boot.sh \
-    init.qcom.post_boot.sh \
-    init.qcom.rc \
-    init.qcom.recovery.rc \
-    init.qcom.sh \
     init.target.rc \
     system_dlkm_modprobe.sh \
     ueventd.frogger.rc \
-    ueventd.qcom.rc
 
 # Kernel
 PRODUCT_COPY_FILES += \
@@ -368,6 +361,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # Public Libraries
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.system_ext.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/public.libraries.txt
+
+# QTI Components
+TARGET_COMMON_QTI_COMPONENTS := \
+    init
 
 # Ramdisk
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
