@@ -4,7 +4,7 @@
 #
 
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
-$(call inherit-product, vendor/nothing/frogger/frogger-vendor.mk)
+$(call inherit-product, vendor/nothing/Frogger/Frogger-vendor.mk)
 
 # A/B
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
